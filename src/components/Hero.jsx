@@ -198,9 +198,8 @@ export default function Hero() {
             {/* Mini stats row */}
             <div className="flex gap-8 pt-4">
               {[
-                { val: '50+', label: 'Projects' },
-                { val: '40+', label: 'Happy Clients' },
-                { val: '98%', label: 'Satisfaction' },
+                { val: '100%', label: 'Happy Clients' },
+                { val: '100%', label: 'Satisfaction' },
               ].map((s) => (
                 <div key={s.label}>
                   <div className="text-2xl font-bold gradient-text-2" style={{ fontFamily: 'Syne, sans-serif' }}>
@@ -217,10 +216,10 @@ export default function Hero() {
             <SphereCluster />
 
             {/* Floating pills */}
-            <FloatingPill label="Web Dev" icon="💻" style={{ top: '8%', left: '0%' }} delay={0} />
-            <FloatingPill label="UI Design" icon="🎨" style={{ top: '18%', right: '-4%' }} delay={1.2} />
-            <FloatingPill label="Resume" icon="📄" style={{ bottom: '20%', right: '-2%' }} delay={0.8} />
-            <FloatingPill label="IEEE Paper" icon="📑" style={{ bottom: '10%', left: '2%' }} delay={2} />
+            <FloatingPill label="Web Design" icon="💻" style={{ top: '8%', left: '0%' }} delay={0} />
+            <FloatingPill label="Portfolio Design" icon="📄" style={{ top: '18%', right: '-4%' }} delay={1.2} />
+            <FloatingPill label="Resume Building" icon="📄" style={{ bottom: '20%', right: '-2%' }} delay={0.8} />
+            <FloatingPill label="Job Application Assistance" icon="📑" style={{ bottom: '10%', left: '2%' }} delay={2} />
           </div>
         </div>
       </div>
