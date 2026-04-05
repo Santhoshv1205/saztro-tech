@@ -7,12 +7,28 @@ export default function Contact() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simulate submission
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-    setForm({ name: '', email: '', service: '', message: '' });
+
+    // 🔥 ADD YOUR FORMSPREE LINK HERE
+    const FORMSPREE_URL = "https://formspree.io/f/xwvwwywv";
+
+    try {
+      await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form)
+      });
+
+      setSent(true);
+      setTimeout(() => setSent(false), 4000);
+      setForm({ name: '', email: '', service: '', message: '' });
+
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -32,6 +48,7 @@ export default function Contact() {
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+
         {/* Heading */}
         <div className="text-center mb-16 fade-in">
           <span className="badge mb-4 inline-block">Get In Touch</span>
@@ -42,13 +59,12 @@ export default function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-5 gap-10 items-start">
-          {/* Left: contact info */}
+
+          {/* LEFT */}
           <div className="lg:col-span-2 space-y-6 fade-in-left">
-            {/* Email card */}
-            <a
-              href="mailto:saztrotech@gmail.com"
-              className="neu-card flex items-center gap-5 p-6 group"
-            >
+
+            {/* Email */}
+            <a href="mailto:saztrotech@gmail.com" className="neu-card flex items-center gap-5 p-6 group">
               <div
                 className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{ background: 'linear-gradient(135deg, #6366f1, #4f46e5)', boxShadow: '0 6px 18px rgba(99,102,241,0.4)' }}
@@ -64,7 +80,7 @@ export default function Contact() {
               </div>
             </a>
 
-            {/* Instagram card */}
+            {/* Instagram */}
             <a
               href="https://instagram.com/saztrotech"
               target="_blank"
@@ -78,7 +94,10 @@ export default function Contact() {
                   boxShadow: '0 6px 18px rgba(239,68,68,0.35)',
                 }}
               >
-                <Share2 size={22} color="white" />
+                {/* ✅ REAL INSTAGRAM LOGO */}
+                <svg width="22" height="22" fill="white" viewBox="0 0 24 24">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm4.25 3.5a4.75 4.75 0 110 9.5 4.75 4.75 0 010-9.5zm0 2A2.75 2.75 0 1012 15a2.75 2.75 0 000-5.5zm4.5-.88a1.13 1.13 0 110 2.26 1.13 1.13 0 010-2.26z"/>
+                </svg>
               </div>
               <div>
                 <div className="text-xs text-slate-500 font-medium mb-0.5">Instagram</div>
@@ -89,35 +108,40 @@ export default function Contact() {
               </div>
             </a>
 
-            {/* Info cards */}
+            {/* INFO BOX (WHITE TEXT FIX) */}
             <div className="neu-card-sm p-6 space-y-4">
+
               <div className="flex items-center gap-3">
                 <Clock size={18} className="text-primary-500 flex-shrink-0" />
                 <div>
-                  <div className="text-xs text-slate-500">Response Time</div>
-                  <div className="text-sm font-semibold text-slate-700">Within 24 hours</div>
+                  <div className="text-xs text-white">Response Time</div>
+                  <div className="text-sm font-semibold text-white">Within 24 hours</div>
                 </div>
               </div>
+
               <div className="flex items-center gap-3">
                 <MapPin size={18} className="text-primary-500 flex-shrink-0" />
                 <div>
-                  <div className="text-xs text-slate-500">Based In</div>
-                  <div className="text-sm font-semibold text-slate-700">Tamil Nadu, India 🇮🇳</div>
+                  <div className="text-xs text-white">Based In</div>
+                  <div className="text-sm font-semibold text-white">Tamil Nadu, India 🇮🇳</div>
                 </div>
               </div>
+
               <div className="flex items-center gap-3">
                 <MessageCircle size={18} className="text-primary-500 flex-shrink-0" />
                 <div>
-                  <div className="text-xs text-slate-500">Languages</div>
-                  <div className="text-sm font-semibold text-slate-700">English & Tamil</div>
+                  <div className="text-xs text-white">Languages</div>
+                  <div className="text-sm font-semibold text-white">English & Tamil & Telugu </div>
                 </div>
               </div>
+
             </div>
           </div>
 
-          {/* Right: contact form */}
+          {/* RIGHT FORM */}
           <div className="lg:col-span-3 fade-in-right">
             <div className="glass-card p-8">
+
               {sent ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4">
                   <div
@@ -135,105 +159,82 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <h3 className="font-bold text-xl text-slate-800 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>
-                    Send Us a Message
-                  </h3>
 
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-2">Your Name *</label>
-                      <input
-                        name="name"
-                        value={form.name}
-                        onChange={handleChange}
-                        required
-                        placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none transition-all duration-200"
-                        style={{
-                          background: '#f2f4ff',
-                          border: '1.5px solid rgba(99,102,241,0.15)',
-                          boxShadow: 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.12)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.15)'; e.target.style.boxShadow = 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff'; }}
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-2">Email Address *</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="you@example.com"
-                        className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none transition-all duration-200"
-                        style={{
-                          background: '#f2f4ff',
-                          border: '1.5px solid rgba(99,102,241,0.15)',
-                          boxShadow: 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff',
-                        }}
-                        onFocus={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.12)'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.15)'; e.target.style.boxShadow = 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff'; }}
-                      />
-                    </div>
-                  </div>
+  <h3 className="font-bold text-xl text-slate-800 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>
+    Send Us a Message
+  </h3>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-2">Service Needed</label>
-                    <select
-                      name="service"
-                      value={form.service}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none transition-all duration-200 cursor-pointer"
-                      style={{
-                        background: '#f2f4ff',
-                        border: '1.5px solid rgba(99,102,241,0.15)',
-                        boxShadow: 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff',
-                      }}
-                      onFocus={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; }}
-                      onBlur={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.15)'; }}
-                    >
-                      <option value="">Select a service…</option>
-                      <option>Web Development</option>
-                      <option>Portfolio Design</option>
-                      <option>Resume Building</option>
-                      <option>Job Application Assistance</option>
-                      <option>Student Support</option>
-                      <option>IEEE Paper Assistance</option>
-                      <option>Poster Design</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
+  <div className="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label className="block text-xs font-semibold text-slate-600 mb-2">Your Name *</label>
+      <input
+        name="name"
+        value={form.name}
+        onChange={handleChange}
+        required
+        placeholder="Name"
+        className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none"
+      />
+    </div>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-2">Your Message *</label>
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      required
-                      rows={5}
-                      placeholder="Tell us about your project, goals, and timeline…"
-                      className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none transition-all duration-200 resize-none"
-                      style={{
-                        background: '#f2f4ff',
-                        border: '1.5px solid rgba(99,102,241,0.15)',
-                        boxShadow: 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff',
-                      }}
-                      onFocus={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.12)'; }}
-                      onBlur={(e) => { e.target.style.borderColor = 'rgba(99,102,241,0.15)'; e.target.style.boxShadow = 'inset 2px 2px 6px #d0d3ec, inset -2px -2px 6px #ffffff'; }}
-                    />
-                  </div>
+    <div>
+      <label className="block text-xs font-semibold text-slate-600 mb-2">Email Address *</label>
+      <input
+        type="email"
+        name="email"
+        value={form.email}
+        onChange={handleChange}
+        required
+        placeholder="you@example.com"
+        className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none"
+      />
+    </div>
+  </div>
 
-                  <button type="submit" className="w-full btn-primary justify-center py-3.5 text-base">
-                    <Send size={17} />
-                    Send Message
-                  </button>
-                </form>
+  <div>
+    <label className="block text-xs font-semibold text-slate-600 mb-2">Service Needed</label>
+    <select
+      name="service"
+      value={form.service}
+      onChange={handleChange}
+      className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none"
+    >
+      <option value="">Select a service…</option>
+      <option>Web Development</option>
+      <option>Portfolio Design</option>
+      <option>Resume Building</option>
+      <option>Job Application Assistance</option>
+      <option>Student Support</option>
+      <option>IEEE Paper Assistance</option>
+      <option>Poster Design</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div>
+    <label className="block text-xs font-semibold text-slate-600 mb-2">Your Message *</label>
+    <textarea
+      name="message"
+      value={form.message}
+      onChange={handleChange}
+      required
+      rows={5}
+      placeholder="Tell us about your project..."
+      className="w-full px-4 py-3 rounded-xl text-sm text-slate-700 outline-none resize-none"
+    />
+  </div>
+
+  <button type="submit" className="w-full btn-primary justify-center py-3.5 text-base">
+    <Send size={17} />
+    Send Message
+  </button>
+
+</form>
               )}
+
             </div>
           </div>
+
         </div>
       </div>
     </section>

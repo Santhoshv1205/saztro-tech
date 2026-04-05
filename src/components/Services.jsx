@@ -74,16 +74,16 @@ const services = [
     gradient: 'from-orange-400 to-amber-500',
     glow: 'rgba(245,158,11,0.35)',
     description:
-      'Navigating the job application process can be overwhelming. We guide you through every step — from finding the right opportunities to crafting applications that get results, for both private companies and government positions.',
+      'Navigating the job application process can be overwhelming. We guide you through every step — from finding the right opportunities to crafting applications that get results.',
     features: [
       'Job role identification & market research',
       'Application form filling & review',
-      'Government job (SSC, TNPSC, UPSC) guidance',
+      'Government job guidance',
       'Private sector application strategy',
-      'Interview preparation & mock sessions',
+      'Interview preparation',
       'Follow-up email templates',
     ],
-    ideal: 'Job seekers, fresh graduates, government job aspirants',
+    ideal: 'Job seekers, fresh graduates',
   },
   {
     id: 'student',
@@ -94,16 +94,16 @@ const services = [
     gradient: 'from-sky-400 to-cyan-500',
     glow: 'rgba(14,165,233,0.35)',
     description:
-      'From choosing the right college to completing the application process, we provide comprehensive guidance for students navigating higher education. We simplify complex processes and help you make informed decisions.',
+      'We provide complete support for students navigating higher education.',
     features: [
-      'College selection & shortlisting strategy',
-      'Application form assistance (TANCA, JOSAA, etc.)',
-      'Statement of Purpose (SOP) writing',
-      'Scholarship identification & application',
-      'Document preparation & checklist',
-      'Post-admission guidance & support',
+      'College selection',
+      'Application assistance',
+      'SOP writing',
+      'Scholarships',
+      'Document prep',
+      'Post-admission guidance',
     ],
-    ideal: 'School leavers, undergraduate students, parents',
+    ideal: 'Students & parents',
   },
   {
     id: 'ieee',
@@ -114,16 +114,15 @@ const services = [
     gradient: 'from-red-400 to-rose-500',
     glow: 'rgba(239,68,68,0.35)',
     description:
-      "Publishing research doesn't have to be daunting. We assist students and researchers in writing, formatting, and submitting IEEE-standard technical papers, from initial concept to final publication acceptance.",
+      'We help publish IEEE papers from idea to submission.',
     features: [
-      'Topic selection & literature review guidance',
-      'IEEE paper structure & formatting',
-      'Abstract, introduction & methodology writing',
-      'Results, discussion & conclusion framing',
-      'Plagiarism checking & reduction',
-      'Journal / conference submission support',
+      'Topic selection',
+      'Formatting',
+      'Writing',
+      'Plagiarism check',
+      'Submission',
     ],
-    ideal: 'Engineering students, researchers, academicians',
+    ideal: 'Students & researchers',
   },
   {
     id: 'poster',
@@ -134,23 +133,19 @@ const services = [
     gradient: 'from-pink-400 to-fuchsia-500',
     glow: 'rgba(236,72,153,0.35)',
     description:
-      'Visual communication is powerful. We create eye-catching, brand-consistent posters and social media graphics that captivate your audience, drive engagement, and reinforce your brand identity across all platforms.',
+      'We create high-impact visual designs.',
     features: [
-      'Social media content (Instagram, LinkedIn, Twitter)',
-      'Event & promotional poster design',
-      'Brand identity & logo creation',
-      'Infographic design',
-      'Print-ready & digital format delivery',
-      'Consistent brand style guide',
+      'Social media',
+      'Event posters',
+      'Branding',
+      'Infographics',
     ],
-    ideal: 'Businesses, events, social media creators, colleges',
+    ideal: 'Businesses & creators',
   },
 ];
 
 export default function Services() {
   const [active, setActive] = useState(null);
-
-  const selected = services.find((s) => s.id === active);
 
   return (
     <section
@@ -158,125 +153,77 @@ export default function Services() {
       className="py-24 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #ffffff 0%, #f2f4ff 100%)' }}
     >
-      {/* Background orb */}
-      <div
-        className="absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-20 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%)', filter: 'blur(60px)' }}
-      />
-
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Heading */}
+
         <div className="text-center mb-14 fade-in">
           <span className="badge mb-4 inline-block">What We Do</span>
           <h2 className="section-heading gradient-text-2 mb-4">Our Services</h2>
           <p className="section-sub mx-auto text-center">
-            Click on any service to learn more. We deliver premium quality across
-            every discipline we touch.
+            Click on any service to learn more.
           </p>
         </div>
 
-        {/* Service grid */}
+        {/* 🔥 FIXED GRID */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
           {services.map((svc, i) => {
-            const Icon = svc.icon;
             const isActive = active === svc.id;
+
             return (
-              <button
-                key={svc.id}
-                onClick={() => setActive(isActive ? null : svc.id)}
-                className={`fade-in delay-${(i % 4) * 100 + 100} text-left neu-card p-6 flex flex-col gap-4 transition-all duration-300 focus:outline-none ${
-                  isActive
-                    ? 'ring-2 ring-primary-400 shadow-glow'
-                    : 'hover:ring-1 hover:ring-primary-300'
-                }`}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
-                  style={{
-                    background: `linear-gradient(135deg, var(--tw-gradient-stops))`,
-                    backgroundImage: `linear-gradient(135deg, ${svc.gradient.replace('from-', '').replace(' to-', ', ')})`,
-                    boxShadow: `0 6px 18px ${svc.glow}`,
-                  }}
-                >
-                  {svc.emoji}
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-800 mb-1" style={{ fontFamily: 'Syne, sans-serif' }}>
-                    {svc.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">{svc.short}</p>
-                </div>
-                <span
-                  className="mt-auto text-xs font-semibold flex items-center gap-1"
-                  style={{ color: '#6366f1' }}
-                >
-                  {isActive ? 'Close ✕' : 'Learn more'} <ArrowRight size={12} />
-                </span>
-              </button>
+              <div key={svc.id} className={`fade-in delay-${(i % 4) * 100 + 100}`}>
+
+                {!isActive && (
+                  <button
+                    onClick={() => setActive(svc.id)}
+                    className="text-left neu-card p-6 flex flex-col gap-4 w-full h-full"
+                  >
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                      style={{
+                        backgroundImage: `linear-gradient(135deg, ${svc.gradient.replace('from-', '').replace(' to-', ', ')})`,
+                        boxShadow: `0 6px 18px ${svc.glow}`,
+                      }}
+                    >
+                      {svc.emoji}
+                    </div>
+
+                    <div>
+                      <h3 className="font-bold text-slate-800">{svc.title}</h3>
+                      <p className="text-xs text-slate-500">{svc.short}</p>
+                    </div>
+
+                    <span className="mt-auto text-xs text-indigo-500">
+                      Learn more →
+                    </span>
+                  </button>
+                )}
+
+                {isActive && (
+                  <div className="glass-card p-6 relative h-full">
+
+                    <button
+                      onClick={() => setActive(null)}
+                      className="absolute top-3 right-3"
+                    >
+                      <X size={16} />
+                    </button>
+
+                    <h3 className="font-bold text-lg mb-2">{svc.title}</h3>
+                    <p className="text-sm text-slate-600 mb-3">{svc.description}</p>
+
+                    <ul className="text-xs space-y-1">
+                      {svc.features.slice(0, 4).map(f => (
+                        <li key={f}>✔ {f}</li>
+                      ))}
+                    </ul>
+
+                  </div>
+                )}
+
+              </div>
             );
           })}
+
         </div>
-
-        {/* Expanded panel */}
-        {selected && (
-          <div className="mt-8 glass-card p-8 service-expand relative fade-in visible">
-            <button
-              onClick={() => setActive(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="grid md:grid-cols-2 gap-8 items-start">
-              {/* Left */}
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl"
-                    style={{
-                      backgroundImage: `linear-gradient(135deg, ${selected.gradient.replace('from-', '').replace(' to-', ', ')})`,
-                      boxShadow: `0 8px 20px ${selected.glow}`,
-                    }}
-                  >
-                    {selected.emoji}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-2xl text-slate-800" style={{ fontFamily: 'Syne, sans-serif' }}>
-                      {selected.title}
-                    </h3>
-                    <span className="badge">{selected.ideal}</span>
-                  </div>
-                </div>
-                <p className="text-slate-600 leading-relaxed text-sm sm:text-base">{selected.description}</p>
-
-                <button
-                  onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="mt-6 btn-primary"
-                >
-                  Get a Quote <ArrowRight size={15} />
-                </button>
-              </div>
-
-              {/* Right – feature list */}
-              <div>
-                <h4 className="font-bold text-slate-700 mb-4 text-sm uppercase tracking-widest">What's Included</h4>
-                <ul className="space-y-3">
-                  {selected.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3">
-                      <span
-                        className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ background: 'linear-gradient(135deg, #6366f1, #a855f7)', boxShadow: '0 3px 8px rgba(99,102,241,0.4)' }}
-                      >
-                        <Check size={11} color="white" strokeWidth={3} />
-                      </span>
-                      <span className="text-sm text-slate-700">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

@@ -144,40 +144,74 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Process timeline – desktop */}
-        <div className="hidden md:block relative">
-          {/* Connecting line */}
-          <div
-            className="absolute top-10 left-0 right-0 h-0.5 mx-24"
-            style={{ background: 'linear-gradient(90deg, #6366f1, #a855f7, #ec4899)' }}
-          />
+{/* Process timeline – desktop */}
+<div className="hidden md:block relative">
 
-          <div className="grid grid-cols-3 gap-8">
-            {processSteps.map((step, i) => (
-              <div
-                key={step.step}
-                className={`fade-in delay-${(i % 3) * 100 + 100} relative flex flex-col items-center text-center ${
-                  i % 2 === 0 ? 'pt-0' : 'pt-16 mt-4'
-                }`}
-              >
-                {/* Step circle */}
-                <div
-                  className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center mb-5 z-10 relative"
-                  style={{
-                    background: 'linear-gradient(135deg, #6366f1, #a855f7)',
-                    boxShadow: '0 8px 25px rgba(99,102,241,0.4)',
-                  }}
-                >
-                  <span className="text-2xl">{step.emoji}</span>
-                  <span className="text-white text-xs font-bold">{step.step}</span>
-                </div>
-                <h3 className="font-bold text-slate-800 mb-2" style={{ fontFamily: 'Syne, sans-serif' }}>
-                  {step.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed px-2">{step.description}</p>
-              </div>
-            ))}
-          </div>
+  
+
+ 
+
+ 
+
+  {/* 🔥 FIRST ROW */}
+  <div className="grid grid-cols-3 gap-8 mb-20">
+    {processSteps.slice(0, 3).map((step, i) => (
+      <div
+        key={step.step}
+        className={`fade-in delay-${(i % 3) * 100 + 100} flex flex-col items-center text-center`}
+      >
+        <div
+          className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center mb-5 z-10"
+          style={{
+            background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+            boxShadow: '0 8px 25px rgba(99,102,241,0.4)',
+          }}
+        >
+          <span className="text-2xl">{step.emoji}</span>
+          <span className="text-white text-xs font-bold">{step.step}</span>
         </div>
+
+        <h3 className="font-bold text-slate-800 mb-2" style={{ fontFamily: 'Syne, sans-serif' }}>
+          {step.title}
+        </h3>
+        <p className="text-sm text-slate-600 leading-relaxed px-2">
+          {step.description}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  {/* 🔥 SECOND ROW (REVERSED ORDER) */}
+  <div className="grid grid-cols-3 gap-8">
+    {[...processSteps.slice(3, 6)].map((step, i) => (
+      <div
+        key={step.step}
+        className={`fade-in delay-${(i % 3) * 100 + 100} flex flex-col items-center text-center`}
+      >
+        <div
+          className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center mb-5 z-10"
+          style={{
+            background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+            boxShadow: '0 8px 25px rgba(99,102,241,0.4)',
+          }}
+        >
+          <span className="text-2xl">{step.emoji}</span>
+          <span className="text-white text-xs font-bold">{step.step}</span>
+        </div>
+
+        <h3 className="font-bold text-slate-800 mb-2" style={{ fontFamily: 'Syne, sans-serif' }}>
+          {step.title}
+        </h3>
+        <p className="text-sm text-slate-600 leading-relaxed px-2">
+          {step.description}
+        </p>
+      </div>
+    ))}
+  </div>
+
+
+
+</div>
 
         {/* Process – mobile vertical */}
         <div className="md:hidden space-y-0">

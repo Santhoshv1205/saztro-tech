@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Zap } from 'lucide-react';
+import logo from "../assets/logo.png";
 
 const links = [
   { label: 'About', href: '#about' },
@@ -18,10 +19,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // 🔥 FIXED SCROLL FUNCTION
   const scrollTo = (href) => {
     setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -31,18 +36,19 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
+
         {/* Logo */}
         <a
           href="#hero"
           onClick={(e) => { e.preventDefault(); scrollTo('#hero'); }}
           className="flex items-center gap-2 font-display font-800 text-xl"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-glow">
-            <span className="text-white font-bold text-sm">S</span>
-          </div>
-          <span className="gradient-text font-bold" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800 }}>
-            Saztro Tech
-          </span>
+          {/* ✅ SAME LOGO AS FOOTER */}
+          <img
+            src={logo}
+            alt="Saztro Tech"
+            className="h-12 object-contain"
+          />
         </a>
 
         {/* Desktop links */}
@@ -56,6 +62,7 @@ export default function Navbar() {
               {l.label}
             </button>
           ))}
+
           {/* USP button */}
           <button
             onClick={() => scrollTo('#why')}
@@ -64,6 +71,7 @@ export default function Navbar() {
             <Zap size={14} />
             Why Us
           </button>
+
           <button
             onClick={() => scrollTo('#contact')}
             className="ml-3 btn-primary !py-2 !px-5 !text-sm"
@@ -93,12 +101,14 @@ export default function Navbar() {
               {l.label}
             </button>
           ))}
+
           <button
             onClick={() => scrollTo('#why')}
             className="text-left px-4 py-3 text-sm font-semibold text-primary-600 hover:bg-primary-50 rounded-xl transition-all flex items-center gap-2"
           >
             <Zap size={14} /> Why Us (USP)
           </button>
+
           <button
             onClick={() => scrollTo('#contact')}
             className="mt-1 btn-primary justify-center"

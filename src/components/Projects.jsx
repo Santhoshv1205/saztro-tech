@@ -86,7 +86,7 @@ export default function Projects() {
   const [hovered, setHovered] = useState(null);
 
   return (
-    <section className="py-24">
+<section id="projects" className="py-24">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
